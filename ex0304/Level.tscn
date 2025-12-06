@@ -1,0 +1,56 @@
+[gd_scene load_steps=9 format=3 uid="uid://cj2d82qlqxgrg"]
+
+[ext_resource type="Script" uid="uid://du2v14f6ut03v" path="res://ex0304/ex03.gd" id="1_bexhn"]
+[ext_resource type="Script" uid="uid://ck1yh4xo0g6d1" path="res://ex0304/ex04.gd" id="2_t7iv1"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_io2ys"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t7iv1"]
+albedo_color = Color(0.36157545, 0.36157548, 0.36157548, 1)
+roughness = 0.9
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2nifc"]
+material = SubResource("StandardMaterial3D_t7iv1")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_plqxi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wkftn"]
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_q4iis"]
+material = SubResource("StandardMaterial3D_wkftn")
+
+[node name="Level" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.089102924, 0.99602246, 0, -0.99602246, 0.089102924, 0, 29.729053, 4.2739763)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9705065, 0.24107505, 0, -0.24107505, 0.9705065, 3, 4, 8)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("WorldBoundaryShape3D_io2ys")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(40, 0, 0, 0, 1, 0, 0, 0, 40, 0, 0, 0)
+mesh = SubResource("PlaneMesh_2nifc")
+
+[node name="Player" type="CharacterBody3D" parent="." node_paths=PackedStringArray("camera_node")]
+physics_interpolation_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+script = ExtResource("1_bexhn")
+camera_node = NodePath("../Camera3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("BoxShape3D_plqxi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
+mesh = SubResource("BoxMesh_q4iis")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.872496, 0.48862126, 0, -0.48862126, 0.872496, 0, 3.5772247, 3.88685)
+shadow_enabled = true
+script = ExtResource("2_t7iv1")

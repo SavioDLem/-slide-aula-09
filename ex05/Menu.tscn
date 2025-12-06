@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3 uid="uid://dpel5papls0b8"]
+
+[ext_resource type="Script" uid="uid://cpr71h5aj0t1i" path="res://ex05/ex05.gd" id="1_uubjt"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uubjt")
+
+[node name="Button" type="Button" parent="Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 501.0
+offset_top = 283.0
+offset_right = 626.0
+offset_bottom = 314.0
+grow_horizontal = 2
+text = "Iniciar Cena 3D"
